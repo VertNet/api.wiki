@@ -2,20 +2,34 @@
 
 This repository contains the code for VertNet's APIs.
 
-The VertNet Web API is accessed using HTTP and is located at the domain api-module.vertnet-portal.appspot.com. All API requests are sent as JSON objects. The following API functions are currently available:
+The VertNet Web API is accessed using HTTP and is located at the domain api-module.vertnet-portal.appspot.com. All API requests are sent as JSON objects.
 
-* Search API: [https://github.com/VertNet/api/wiki/Search-API][search-wiki]
-* Download API: [https://github.com/VertNet/api/wiki/Download-API][download-wiki]
+## Location, methods and versions
 
-## Which API function should I use?
+Currently, the APIs are implemented as an independent services within the VertNet platform. They can be accessed via this base URL:
 
-If your goal is to search for and retrieve VertNet data, you will want to use either the `search` or `download` API functions.  These two functions have a common interface for specifying queries, but the ways in which they return their results are quite different.
+> http://api-module.vertnet-portal.appspot.com/api/<version\>/<method\>
 
-The [`search` function][search-wiki] returns its results as soon as they are available by wrapping matching VertNet records inside a JSON response object. Thus, calls to the search function are "blocking" in the sense that a response is not returned until the first records matching the search query have been retrieved.
+**NOTE**: Even though the URL `api.vertnet-portal.appspot.com` is available, it points to an outdated version of the APIs. We will eventually remove that old version and make the new APIs available via that URL.
 
-In contrast, calls to the [`download` function][download-wiki] return immediately without sending any VertNet data records back to the client. Instead, download API calls must include an email address that will be contacted once the search is complete. The entire result set is assembled as a tab-delimited text file and a download link is provided in the email.
+The following API methods are currently available:
 
-For programmatic access to VertNet data and immediate manipulation of search results, the API [`search` function][search-wiki] will usually be the best choice. On the other hand, bulk downloading of large sets of VertNet records for later use is best accomplished with the API [`download` function][download-wiki].
+
+| Method | Latest version | Documentation |
+|--------|----------------|---------------|
+| `search` | `v1` | [https://github.com/VertNet/api/wiki/Search-API][search-wiki] |
+| `download` | `v1` | [https://github.com/VertNet/api/wiki/Download-API][download-wiki]
+
+
+## Which API method should I use?
+
+If your goal is to search for and retrieve VertNet data, you will want to use either the `search` or `download` API methods.  These two methods have a common interface for specifying queries, but the ways in which they return their results are quite different.
+
+The [`search` method][search-wiki] returns its results as soon as they are available by wrapping matching VertNet records inside a JSON response object. Thus, calls to the search method are "blocking" in the sense that a response is not returned until the first records matching the search query have been retrieved.
+
+In contrast, calls to the [`download` method][download-wiki] return immediately without sending any VertNet data records back to the client. Instead, download API calls must include an email address that will be contacted once the search is complete. The entire result set is assembled as a tab-delimited text file and a download link is provided in the email.
+
+For programmatic access to VertNet data and immediate manipulation of search results, the API [`search` method][search-wiki] will usually be the best choice. On the other hand, bulk downloading of large sets of VertNet records for later use is best accomplished with the API [`download` method][download-wiki].
 
 # API development
 
