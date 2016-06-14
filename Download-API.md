@@ -36,7 +36,7 @@ See the [documentation home page](https://www.github.com/vertnet/api/wiki/) for 
 
 Requests are made by building a **query object** (see below) and adding this as a parameter to the API's method's URL. This query object specifies the query parameters and provides some extra arguments needed to properly build the download.
 
-As a simple example, the following request will prepare a download of all *Noturus placidus* records (the threatened [Neosho madtom catfish](http://en.wikipedia.org/wiki/Neosho_madtom)) in a file called "noturusplacidus.txt" and will send an email notification to `you@example.com`:
+As a simple example, the following request will prepare a download of all *Noturus placidus* records (the threatened [Neosho madtom catfish](http://en.wikipedia.org/wiki/Neosho_madtom)) in a file called `noturusplacidus.txt` (well, not exactly, [see below](#file-name-element-n)) and will send an email notification to `you@example.com`:
 
 > [http://api-module.vertnet-portal.appspot.com/api/v1/download?q={"q": "noturus placidus", "n": "noturusplacidus", "e": "you@example.com"}](http://api-module.vertnet-portal.appspot.com/api/v1/download?q={"q":"noturus placidus", "n": "noturusplacidus", "e": "you@example.com"})
 
@@ -67,7 +67,7 @@ Example:
 <a name="file-name-element-n"></a>
 ### File name element `n`
 
-A mandatory element that specifies the name of the file that will be created. Actually, this will only specify part of the file name (the beginning of it), since the `download` method will add a unique ID string at the end of the file name, and will append the `.txt` extension. Therefore, a name specified as `myFile` will turn into `myFile-XXXXXXXXXXXXX.txt`
+A mandatory element that specifies the name of the file that will be created. Actually, this will only specify part of the file name (the beginning of it), since the `download` method will add a unique ID string at the end of the file name, and will append the `.txt` extension. For example, a name specified as `noturusplacidus` will turn into something like `noturusplacidus-59dc056fd8f44bd2bf398761e536f479.txt`
 
 Example:
 
@@ -95,12 +95,25 @@ Mandatory. As we have said, downloads are asynchronous and won't return any reco
 <a name="immediate-response"></a>
 ## Immediate response
 
-(TODO)
+A few seconds after launching the download query, the API will return a JSON object with a message indicating the success/failure of the call. In case of a success, the answer will have this structure:
+
+```json
+{
+    "result": "success",
+    "file_name": "<the value of the 'n' parameter>",
+    "email": "<the value of the 'e' parameter>",
+    "query": "<the value of the 'q' parameter>",
+    "api_version": "<a string with specific details on the API version, for feedback purposes>",
+    "source": "<a string indicating the application that made the call. Usually this will be 'DownloadAPI'>"
+}
+```
+
+Note that a "success" in the `result` element does not mean the download is ready, or that it is guaranteed that it return any record. This "success" applies to the download call and it only means that the download was properly queued. Whether it returns any record or not is a totally different matter.
 
 <a name="downloading-the-records"></a>
 ## Downloading the records
 
-If everything went well with the download itself, you will receive a notification in the specified email address with the query terms you used, how many records matched those terms and the time of the request and download fulfillment. Also, you will receive a link to the file itself.
+If everything went well with the download itself, after some time (between seconds and hours, depending on the volume of the download) you will receive a notification in the specified email address with the query terms you used, how many records matched those terms and the time of the request and download fulfillment. Also, you will receive a link to the file itself.
 
 Even though downloads will be kept for a long time, we recommend not to rely on having the data in the backend server and proceed to download immediately. We might need to clean-up the data warehouse at any moment without notice. We will do our best, though, to keep download files for at least 24h.
 
@@ -109,4 +122,4 @@ Even though downloads will be kept for a long time, we recommend not to rely on 
 
 Asynchronous tasks are a bit tricky in the sense that the user cannot know if the process is running smoothly or if something wrong happened. In the past, we acknowledge to have seen "stale" downloads that had been running for even hundreds of days. While retrieving really large datasets (like the whole MVZ collection) will take a long time, it will definitely **not** take days.
 
-If, for some reason, you don't receive a notification of your download being ready after 24h, please send us an email at [<vertnetinfo@vertnet.org>](mailto:vertnetinfo@vertnet.org)
+If, for some reason, you don't receive a notification of your download being ready after 24h, please create a new issue in the code repository [http://www.github.com/vertnet/api/issues](http://www.github.com/vertnet/api/issues) and/or send us an email at [<vertnetinfo@vertnet.org>](mailto:vertnetinfo@vertnet.org)
