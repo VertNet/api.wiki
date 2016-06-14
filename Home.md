@@ -8,7 +8,7 @@ The VertNet Web API is accessed using HTTP and is located at the domain api-modu
 
 Currently, the APIs are implemented as an independent services within the VertNet platform. They can be accessed via this base URL:
 
-> http://api-module.vertnet-portal.appspot.com/api/<version\>/<method\>
+> http://api-module.vertnet-portal.appspot.com/api/{version}/{method}
 
 **NOTE**: Even though the URL `api.vertnet-portal.appspot.com` is available, it points to an outdated version of the APIs. We will eventually remove that old version and make the new APIs available via that URL.
 
