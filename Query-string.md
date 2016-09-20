@@ -69,81 +69,100 @@ Or, suppose we already know the globally unique identifier for an occurrence rec
 
 The following Darwin Core terms are indexed and available for searching:
 
-<a name="darwincore-terms"></a>
-### DarwinCore terms
-
-* basisofrecord
-* bed
-* catalognumber
-* class
+### RECORD-LEVEL ###
+* institutioncode
 * collectioncode
-* continent
-* coordinateuncertaintyinmeters
-* country
-* county
-* day
-* eventdate
-* family
+* catalognumber
+* dctype (dcterms:type)
+* license (dcterms:license)
+* iptlicense (eml:intellectualRights)
+* haslicense (dcterms:license or eml:intellectualRights has a license designated) {'0','1'}
+* basisofrecord {PreservedSpecimen, FossilSpecimen, MaterialSample, Occurrence, MachineObservation, HumanObservation}
+* isfossil (dwc:basisOfRecord is FossilSpecimen or collection is a paleo collection) {'0','1'}
+* hasmedia (has dwc:associatedMedia) {'0','1'}
+ 
+### OCCURRENCE ###
+* iptrecordid (same as dwc:occurrenceID)
+* recordedby
+* recordnumber
 * fieldnumber
-* formation
-* genus
+* establishmentmeans
+* wascaptive (dwc:establishmentMeans or occurrenceRemarks suggests it was captive) {'0','1'}
+* wasinvasive (was the organism recorded to be invasive where and when it occurred) {'0','1'}
+* sex (standardized sex from original sex field or extracted from elsewhere in the record)
+* lifestage (lifeStage from original sex field or extracted from elsewhere in the record)
+* preparations
+* hastissue (has dwc:preparation that suggests tissue is available) {'0','1'}
+* reproductivecondition
+ 
+### EVENT (for year, month, day, see below) ###
+* eventdate
+* year
+* month
+* day
+* startdayofyear
+* enddayofyear
+ 
+### LOCATION ###
+* continent
+* country
+* stateprovince
+* county
+* municipality
+* island
+* islandgroup
+* waterbody
+* locality
 * geodeticdatum
 * georeferencedby
 * georeferenceverificationstatus
+* location (a Google GeoField of the dwc:decimalLatitude, dwc:decimalLongitude)
+* mappable (has valid dwc:decimalLatitude, dwc:decimalLongitude) {'0','1'}
+ 
+### GEOLOGICAL CONTEXT ###
+* bed
+* formation
 * group
-* infraspecificepithet
-* institutioncode
-* island
-* islandgroup
-* kingdom
-* lifestage
-* locality
 * member
-* month
-* municipality
-* order
-* phylum
-* preparations
-* recordedby
-* recordnumber
-* reproductivecondition
-* scientificname
-* sex
-* specificepithet
-* stateprovince
+ 
+### IDENTIFICATION ###
 * typestatus
+* hastypestatus (dwc:typeStatus is populated) {'0','1'}
+ 
+### TAXON ###
+* kingdom
+* phylum
+* class
+* order
+* family
+* genus
+* specificepithet
+* infraspecificepithet
+* scientificname
 * vernacularname
-* waterbody
-* year
-
-<a name="extra-terms"></a>
-### Extra terms
-
-There are other terms that are not exactly aligned to pure DarwinCore standard terms but provide flexible search options:
-
-* dctype: dcterms:type
-* fossil: `true` if dwc:basisOfRecord is FossilSpecimen or collection is a paleo collection
-* gbifdatasetid: dwc:datasetID
-* gbifpublisherid: dwc:institutionID
-* hashid: a value between 1 and 9999 (a way to distribute records in 10k bins)
-* haslicense: `true` if dcterms:license or eml:intellectualRights has a license designated
-* hastypestatus: `true` if dwc:typeStatus is populated
-* iptlicense: eml:intellectualRights
-* iptrecordid: dwc:occurrenceID
-* lastindexed: dcterms:modified
-* license: dcterms:license
-* location: a Google GeoField of the dwc:decimalLatitude, dwc:decimalLongitude
-* mappable: `true` if the record has valid dwc:decimalLatitude, dwc:decimalLongitude)
-* media: `true` if the record has dwc:associatedMedia
-* migrator: last processed date
-* networks: one or more of MaNIS, ORNIS, HerpNET, FishNet, VertNet, Arctos or Paleo
-* rank: a value between 1 and 12 (higher signifies a more complete record, these will show first on lists)
-* tissue: `true` if the record has dwc:preparation that suggests tissue is available
-* type: either specimen or observation
-* verbatim_record: the whole records as published
-* wascaptive: `true` if dwc:establishmentMeans or occurrenceRemarks suggests it was captive
-
-**NOTE**: code to rank records can be found at [https://github.com/VertNet/dwc-indexer/blob/master/utils.py#L163](https://github.com/VertNet/dwc-indexer/blob/master/utils.py#L163); basically, the most complete records with respect to georeferences, scientific name, and year are rank before all others and appear first in any list.
+ 
+### TRAIT ###
+* lengthinmm (length measurement extracted from the record) {number}
+* massing (mass measurement extracted from the record) {number}
+* hasmass (was a value for mass was extracted?) {'0','1'}
+* haslength (was a value for length was extracted?) {'0','1'}
+* haslifestage (does the record have life stage) {'0','1'}
+* hassex (does the record have sex) {'0','1'}
+ 
+### DATA SET ###
+* gbifdatasetid (GBIF identifier for the data set)
+* gbifpublisherid (GBIF identifier for the data publishing organization)
+* lastindexed (date the record was most recently indexed into VertNet) {'YYYY-MM-DD'}
+* networks {MaNIS, ORNIS, HerpNET, FishNet, VertNet, Arctos, Paleo}
+* migrator (the version of the migrator used to process the data set) {'YYYY'-'MM'-'DD'}
+* orgcountry (the country where the organization is located)
+* orgstateprovince (the first-level administrative unit where the organization is located)
+ 
+* ### Index ###
+* rank (a higher number means the record is more complete with respect to georeferences, scientific names, and event dates) (see rec_rank() in https://github.com/VertNet/post-harvest-processor/blob/master/lib/vn_utils.py) {1-12}
+* vntype {specimen, observation}
+* hashid (a value to distribute records in 10k bins) {0-9998}
+* verbatim_record (the whole record)
 
 **NOTE**: Because `year` is a number field, it can be searched using less than/greater than comparison operators ("<", "<=", ">", ">=") in addition to the colon (which is equivalent to "=").
 
